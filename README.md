@@ -2,7 +2,9 @@
 
 A GitHub Action that logs in to a source and destination registry, then
 copies each of a set of tags from one image repository to another via
-`docker buildx imagetools create`.
+`docker buildx imagetools create`. Transient registry errors are retried: a
+failed login once after 30 seconds, a failed copy up to twice with growing
+pauses.
 
 It replaces the `push-hub` / `push-quay` job pattern duplicated across this
 account's image repositories (e.g.
